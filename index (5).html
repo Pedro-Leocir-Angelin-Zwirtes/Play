@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect Play · Celulares, Games e Tecnologia</title>
+<meta name="claude:search" content="Site institucional de uma loja de celulares e tecnologia, em vinho, dourado e branco, com logo animado de órbita (notebook, controle, computador e celular em volta de um botão play), categorias, diferenciais, um assistente interativo que ajuda a escolher o aparelho e monta a mensagem pro WhatsApp, faixa do Instagram e contato. Landing page, site de empresa, loja de celular.">
+<meta name="description" content="Connect Play: celulares, notebooks, computadores e games. Atendimento de perto pra você escolher a tecnologia certa. Fale com a gente no WhatsApp ou no Instagram @connectplay13.">
+<meta name="theme-color" content="#4A0A10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-icons/1.11.3/font/bootstrap-icons.min.css">
+<style>
+/* ===== Cores da marca (tiradas do logo da Connect Play) ===== */
+:root{
+  color-scheme:light;
+  --wine:#6E1118;
+  --wine-2:#8A1A22;
+  --wine-3:#4A0A10;
+  --wine-4:#2A0508;
+  --gold:#D4A253;
+  --gold-2:#F3D58E;
+  --gold-3:#A8742B;
+  --gold-grad:linear-gradient(135deg,#A8742B 0%,#E9C57B 38%,#F8E3AA 52%,#D4A253 70%,#9C6A25 100%);
+  --cream:#FBF6EE;
+  --cream-2:#F4EADB;
+  --ink:#2A0508;
+  --ink-2:#6B4A4C;
+  --line:#EADCCB;
+  --bs-body-font-family:"Outfit",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --bs-body-color:#3A1B1E;
+  --bs-link-color:#8A1A22;
+  --bs-link-hover-color:#4A0A10;
+}
+*{min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--bs-body-font-family);font-size:17px;line-height:1.6;color:var(--bs-body-color);overflow-x:clip;-webkit-font-smoothing:antialiased;background:#fff}
+h1,h2,h3,h4{font-family:"Outfit",sans-serif;color:var(--ink);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+h2{font-size:clamp(32px,4.4vw,52px)}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);font-weight:400}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bg-cream{background:var(--cream)}
+:focus-visible{outline:3px solid var(--gold)!important;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+section{padding:clamp(72px,9vw,120px) 0;position:relative}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--wine-2);margin-bottom:1rem}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold-grad);border-radius:2px}
+.on-dark .eyebrow{color:var(--gold-2)}
+.on-dark h2,.on-dark h3{color:#fff}
+.on-dark .lead{color:rgba(255,255,255,.72)}
+
+/* ===== Botões ===== */
+.btn{font-weight:600;border-radius:999px;padding:.85rem 1.6rem;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;font-size:16.5px;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.btn-gold{background:var(--gold-grad);background-size:160% 160%;color:var(--wine-4);border:0;box-shadow:0 12px 30px -12px rgba(212,162,83,.9),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn-gold:hover,.btn-gold:focus{color:var(--wine-4);transform:translateY(-2px);background-position:100% 0;box-shadow:0 18px 36px -14px rgba(212,162,83,1)}
+.btn-wine{background:var(--wine);color:#fff;border:0}
+.btn-wine:hover,.btn-wine:focus{background:var(--wine-3);color:#fff;transform:translateY(-2px)}
+.btn-ghost-light{border:1.5px solid rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+.btn-ghost-light:hover{border-color:var(--gold-2);color:var(--gold-2);background:rgba(255,255,255,.08)}
+.btn-outline-wine{border:1.5px solid var(--wine);color:var(--wine)}
+.btn-outline-wine:hover{background:var(--wine);color:#fff}
+
+/* ===== Topo ===== */
+.topbar{background:var(--wine-4);color:rgba(255,255,255,.7);font-size:14px}
+.topbar a{color:rgba(255,255,255,.85);text-decoration:none}
+.topbar a:hover{color:var(--gold-2)}
+.nav-cp{position:sticky;top:0;z-index:1030;background:rgba(74,10,16,.82);backdrop-filter:saturate(160%) blur(14px);-webkit-backdrop-filter:saturate(160%) blur(14px);border-bottom:1px solid rgba(243,213,142,.12);transition:background .3s,box-shadow .3s}
+.nav-cp.scrolled{background:rgba(42,5,8,.94);box-shadow:0 10px 30px -18px rgba(0,0,0,.6)}
+.nav-cp .navbar-brand svg{height:46px;width:auto;display:block}
+.nav-cp .nav-link{color:rgba(255,255,255,.82);font-weight:500;padding:.5rem .95rem!important;border-radius:999px;position:relative}
+.nav-cp .nav-link:hover,.nav-cp .nav-link.active{color:var(--gold-2)}
+.nav-cp .navbar-toggler{border:1px solid rgba(255,255,255,.25);color:#fff;padding:.45rem .7rem;border-radius:12px}
+.nav-cp .navbar-toggler:focus{box-shadow:none}
+.offcanvas.cp-off{background:var(--wine-3);color:#fff;max-width:320px}
+.cp-off .nav-link{color:#fff;font-size:20px;font-weight:600;padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.cp-off .nav-link:hover{color:var(--gold-2)}
+
+/* ===== Capa ===== */
+.hero{background:radial-gradient(1200px 600px at 85% 20%,#8A1A22 0%,transparent 60%),radial-gradient(900px 600px at 0% 100%,#5A0D14 0%,transparent 60%),linear-gradient(160deg,#4A0A10 0%,#2A0508 100%);color:#fff;overflow:hidden;padding:clamp(56px,7vw,96px) 0 clamp(80px,9vw,130px)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,213,142,.12) 1px,transparent 1.4px);background-size:26px 26px;mask-image:radial-gradient(circle at 70% 40%,#000 0%,transparent 70%);-webkit-mask-image:radial-gradient(circle at 70% 40%,#000 0%,transparent 70%);pointer-events:none}
+.hero .bg-play{position:absolute;right:-8%;top:50%;width:min(70vw,900px);transform:translateY(-50%);opacity:.07;pointer-events:none}
+.hero h1{color:#fff;font-size:clamp(42px,6.4vw,84px);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.hero .lead{color:rgba(255,255,255,.76);max-width:540px}
+.chip{display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem .45rem .5rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(243,213,142,.25);font-size:14px;font-weight:500;color:var(--gold-2)}
+.chip .dot{width:26px;height:26px;border-radius:50%;background:var(--gold-grad);display:grid;place-items:center;color:var(--wine-4);font-size:13px}
+.hero-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:2rem}
+.hero-tags span{font-size:14px;color:rgba(255,255,255,.7);padding:.35rem .85rem;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.hero-tags i{color:var(--gold-2);margin-right:.35rem}
+
+/* Emblema animado */
+.orbit-wrap{position:relative;max-width:520px;margin-inline:auto;aspect-ratio:1}
+.orbit-wrap::before{content:"";position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle,rgba(243,213,142,.28) 0%,rgba(212,162,83,.08) 40%,transparent 70%);filter:blur(10px);animation:glow 5s ease-in-out infinite}
+.orbit-wrap svg{position:relative;width:100%;height:100%;overflow:visible}
+.orbit{transform-origin:200px 200px;animation:spin 48s linear infinite}
+.orbit .ico{transform-box:fill-box;transform-origin:center;animation:spin 48s linear infinite reverse}
+.ring-dash{transform-origin:200px 200px;animation:spin 90s linear infinite reverse}
+.play-core{transform-origin:200px 200px;animation:pulse 3.2s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.float-card{position:absolute;display:flex;align-items:center;gap:.7rem;padding:.7rem 1rem .7rem .7rem;border-radius:18px;background:rgba(42,5,8,.55);border:1px solid rgba(243,213,142,.22);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 40px -20px rgba(0,0,0,.7);font-size:14px;line-height:1.25;animation:bob 6s ease-in-out infinite}
+.float-card b{display:block;color:#fff;font-weight:600;font-size:15px}
+.float-card small{color:rgba(255,255,255,.6)}
+.float-card .ic{width:40px;height:40px;border-radius:12px;background:var(--gold-grad);display:grid;place-items:center;color:var(--wine-4);font-size:19px;flex:none}
+.fc-1{left:-4%;top:14%}
+.fc-2{right:-6%;bottom:16%;animation-delay:-3s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+/* Faixa corrida */
+.marquee{background:var(--gold-grad);color:var(--wine-4);overflow:hidden;padding:16px 0;position:relative;z-index:2;transform:rotate(-1.2deg);margin-top:-28px;box-shadow:0 14px 30px -18px rgba(74,10,16,.7)}
+.marquee-track{display:flex;gap:2.5rem;width:max-content;animation:marq 32s linear infinite;font-weight:700;font-size:clamp(18px,2vw,24px);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+.marquee-track span{display:inline-flex;align-items:center;gap:2.5rem}
+.marquee-track span::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--wine)}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* ===== Categorias ===== */
+.cat-card{position:relative;height:100%;border-radius:28px;padding:30px 28px 28px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;display:flex;flex-direction:column}
+.cat-card::before{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--wine) 0%,var(--wine-4) 100%);opacity:0;transition:opacity .35s}
+.cat-card>*{position:relative}
+.cat-card .num{position:absolute;right:22px;top:16px;font-size:64px;font-weight:800;line-height:1;color:var(--cream-2);transition:color .35s}
+.cat-card .ic{width:64px;height:64px;border-radius:20px;display:grid;place-items:center;background:var(--cream);color:var(--wine);font-size:30px;margin-bottom:26px;transition:background .35s,color .35s}
+.cat-card h3{font-size:26px;margin-bottom:.5rem;transition:color .35s}
+.cat-card p{color:var(--ink-2);font-size:16px;margin-bottom:1.25rem;transition:color .35s;flex:1}
+.cat-card .go{font-weight:600;color:var(--wine);text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:color .35s,gap .25s}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(74,10,16,.55);border-color:transparent}
+.cat-card:hover::before{opacity:1}
+.cat-card:hover .num{color:rgba(243,213,142,.14)}
+.cat-card:hover .ic{background:var(--gold-grad);color:var(--wine-4)}
+.cat-card:hover h3{color:#fff}
+.cat-card:hover p{color:rgba(255,255,255,.72)}
+.cat-card:hover .go{color:var(--gold-2);gap:.7rem}
+
+/* ===== Sobre ===== */
+.about-visual{position:relative;border-radius:36px;background:linear-gradient(160deg,var(--wine) 0%,var(--wine-4) 100%);aspect-ratio:4/4.3;overflow:hidden;display:grid;place-items:center;box-shadow:0 40px 80px -40px rgba(74,10,16,.7)}
+.about-visual::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(243,213,142,.14) 1px,transparent 1.4px);background-size:22px 22px}
+.phone{position:relative;width:min(58%,260px);aspect-ratio:9/18.5;border-radius:38px;background:#140204;padding:10px;box-shadow:0 0 0 2px rgba(243,213,142,.5),0 40px 60px -20px rgba(0,0,0,.8);transform:rotate(-6deg)}
+.phone .screen{width:100%;height:100%;border-radius:30px;background:radial-gradient(circle at 50% 35%,#8A1A22 0%,#4A0A10 60%,#2A0508 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;overflow:hidden;position:relative}
+.phone .screen::before{content:"";position:absolute;top:10px;left:50%;width:34%;height:20px;transform:translateX(-50%);background:#140204;border-radius:20px}
+.phone .screen svg{width:78%}
+.phone .bar{width:60%;height:8px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}
+.phone .bar i{display:block;height:100%;width:40%;background:var(--gold-grad);border-radius:8px;animation:load 2.8s ease-in-out infinite}
+@keyframes load{0%{width:8%}60%{width:92%}100%{width:8%}}
+.about-badge{position:absolute;right:7%;bottom:9%;background:#fff;color:var(--ink);border-radius:20px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6);display:flex;gap:.75rem;align-items:center;font-size:14px;line-height:1.3}
+.about-badge b{display:block;font-size:16px}
+.about-badge .ic{width:42px;height:42px;border-radius:12px;background:var(--wine);color:var(--gold-2);display:grid;place-items:center;font-size:20px}
+.about-badge-2{left:6%;top:9%;right:auto;bottom:auto}
+.value{display:flex;gap:1rem;align-items:flex-start;padding:1.1rem 0;border-top:1px solid var(--line)}
+.value:first-of-type{border-top:0}
+.value .ic{flex:none;width:48px;height:48px;border-radius:14px;background:var(--cream);color:var(--wine);display:grid;place-items:center;font-size:22px}
+.value h3{font-size:19px;margin:0 0 .2rem;letter-spacing:-.01em}
+.value p{margin:0;color:var(--ink-2);font-size:16px}
+
+/* ===== Como funciona ===== */
+.steps{background:linear-gradient(160deg,#4A0A10 0%,#2A0508 100%);color:#fff;overflow:hidden}
+.steps::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 400px at 100% 0%,rgba(212,162,83,.18),transparent 60%)}
+.step{position:relative;height:100%;padding:34px 30px;border-radius:28px;background:rgba(255,255,255,.04);border:1px solid rgba(243,213,142,.16);transition:border-color .3s,background .3s}
+.step:hover{border-color:rgba(243,213,142,.5);background:rgba(255,255,255,.07)}
+.step .n{font-size:15px;font-weight:700;letter-spacing:.14em;color:var(--gold-2);margin-bottom:1.5rem;display:flex;align-items:center;gap:.75rem}
+.step .n::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(243,213,142,.5),transparent)}
+.step .ic{font-size:34px;margin-bottom:1rem;display:inline-block}
+.step h3{color:#fff;font-size:23px;margin-bottom:.5rem}
+.step p{color:rgba(255,255,255,.68);margin:0;font-size:16px}
+
+/* ===== Assistente "Me ajuda a escolher" ===== */
+.helper{border-radius:36px;background:#fff;border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(74,10,16,.5);overflow:hidden}
+.helper-side{background:linear-gradient(160deg,var(--wine) 0%,var(--wine-4) 100%);color:#fff;padding:clamp(28px,4vw,48px);height:100%;position:relative;overflow:hidden}
+.helper-side::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;border:2px solid rgba(243,213,142,.18)}
+.helper-side h2{color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.helper-side p{color:rgba(255,255,255,.7)}
+.progress-dots{display:flex;gap:8px;margin-top:2rem}
+.progress-dots i{height:6px;flex:1;border-radius:6px;background:rgba(255,255,255,.14);transition:background .3s}
+.progress-dots i.on{background:var(--gold-grad)}
+.helper-main{padding:clamp(28px,4vw,48px)}
+.q-title{font-size:22px;font-weight:700;color:var(--ink);margin-bottom:1.25rem;letter-spacing:-.01em}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (max-width:575.98px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:.85rem;text-align:left;width:100%;padding:16px 18px;border-radius:18px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font-weight:600;font-size:16.5px;transition:border-color .2s,background .2s,transform .2s;min-height:64px}
+.opt i{width:40px;height:40px;border-radius:12px;background:var(--cream);color:var(--wine);display:grid;place-items:center;font-size:19px;flex:none;transition:background .2s,color .2s}
+.opt:hover{border-color:var(--gold);transform:translateY(-2px)}
+.opt.sel{border-color:var(--wine);background:#FFF8F4}
+.opt.sel i{background:var(--wine);color:var(--gold-2)}
+.result{border-radius:22px;background:var(--cream);padding:24px;border:1px dashed var(--gold)}
+.result .tag{display:inline-flex;align-items:center;gap:.4rem;background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:14px;font-weight:600;color:var(--wine);margin:0 .35rem .45rem 0}
+.tips{list-style:none;padding:0;margin:1rem 0 0}
+.tips li{display:flex;gap:.6rem;margin-bottom:.5rem;color:var(--ink-2);font-size:16px}
+.tips li i{color:var(--gold-3);margin-top:.15rem}
+.link-back{background:none;border:0;color:var(--ink-2);font-weight:600;padding:.5rem 0}
+.link-back:hover{color:var(--wine)}
+
+/* ===== Instagram ===== */
+.insta{border-radius:36px;padding:clamp(32px,5vw,64px);background:radial-gradient(600px 300px at 100% 0%,rgba(243,213,142,.25),transparent 60%),linear-gradient(135deg,var(--wine-2) 0%,var(--wine-3) 60%,var(--wine-4) 100%);color:#fff;position:relative;overflow:hidden}
+.insta h2{color:#fff}
+.insta .lead{color:rgba(255,255,255,.75)}
+.insta-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.insta-grid div{aspect-ratio:1;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(243,213,142,.18);display:grid;place-items:center;color:var(--gold-2);font-size:clamp(22px,3vw,34px);transition:transform .3s,background .3s}
+.insta-grid div:nth-child(2n){background:rgba(243,213,142,.12)}
+.insta-grid div:hover{transform:scale(1.05);background:rgba(243,213,142,.2)}
+.insta-grid .logo-tile{background:var(--wine-4)!important;padding:12%}
+.insta-grid .logo-tile svg{width:100%;height:100%}
+
+/* ===== Contato ===== */
+.info-card{border-radius:28px;background:#fff;border:1px solid var(--line);padding:30px;height:100%;display:flex;flex-direction:column}
+.quick{margin-top:1.5rem;border-radius:22px;background:linear-gradient(160deg,var(--wine) 0%,var(--wine-4) 100%);color:rgba(255,255,255,.7);padding:22px;display:flex;gap:1rem;align-items:center;font-size:15px;line-height:1.4}
+.quick svg{width:84px;height:84px;flex:none}
+.quick b{display:block;color:#fff;font-size:18px;margin-bottom:.15rem}
+.quick .btn-sm{min-height:40px;padding:.45rem 1rem;font-size:15px}
+.info-row{display:flex;gap:1rem;align-items:flex-start;padding:1rem 0;border-bottom:1px solid var(--line)}
+.info-row:last-child,.info-row:has(+ .quick){border-bottom:0}
+.info-row .ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--wine);color:var(--gold-2);display:grid;place-items:center;font-size:20px}
+.info-row small{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);font-weight:600}
+.info-row b,.info-row a{font-weight:600;color:var(--ink);font-size:17px;text-decoration:none;word-break:break-word}
+.info-row a:hover{color:var(--wine-2)}
+.hours{width:100%;font-size:15.5px}
+.hours td{padding:.25rem 0}
+.hours td:last-child{text-align:right;font-weight:600}
+.hours tr.today td{color:var(--wine-2)}
+.open-badge{display:inline-flex;align-items:center;gap:.4rem;border-radius:999px;padding:.2rem .7rem;font-size:13px;font-weight:700;margin-left:.4rem}
+.open-badge.on{background:#E6F6EA;color:#1B7A39}
+.open-badge.off{background:#FBEAEA;color:#9B1C1C}
+.open-badge::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.form-card{border-radius:28px;background:linear-gradient(160deg,var(--wine) 0%,var(--wine-4) 100%);color:#fff;padding:clamp(28px,4vw,40px);height:100%}
+.form-card h3{color:#fff;font-size:28px}
+.form-card label{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);margin-bottom:.35rem}
+.form-card .form-control,.form-card .form-select{background:rgba(255,255,255,.07);border:1px solid rgba(243,213,142,.25);color:#fff;border-radius:14px;padding:.8rem 1rem;font-size:16.5px}
+.form-card .form-control::placeholder{color:rgba(255,255,255,.4)}
+.form-card .form-control:focus,.form-card .form-select:focus{background:rgba(255,255,255,.1);border-color:var(--gold-2);box-shadow:0 0 0 .2rem rgba(243,213,142,.2);color:#fff}
+.form-card .form-select option{color:#222}
+.form-card .form-select{--bs-form-select-bg-img:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23F3D58E' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")}
+.map-box{border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:300px}
+.map-box iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+
+/* ===== Rodapé ===== */
+footer{background:var(--wine-4);color:rgba(255,255,255,.62);padding:64px 0 28px;font-size:15.5px}
+footer a{color:rgba(255,255,255,.8);text-decoration:none}
+footer a:hover{color:var(--gold-2)}
+footer h4{color:#fff;font-size:15px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem;font-weight:700}
+footer .brand svg{height:56px;width:auto}
+.social a{width:44px;height:44px;border-radius:14px;border:1px solid rgba(243,213,142,.25);display:inline-grid;place-items:center;font-size:19px;color:var(--gold-2);margin-right:.4rem}
+.social a:hover{background:var(--gold-grad);color:var(--wine-4);border-color:transparent}
+.fab-contact{position:fixed;right:18px;bottom:18px;z-index:1040;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;color:#fff;background:#25D366;box-shadow:0 16px 30px -10px rgba(0,0,0,.45);text-decoration:none;transition:transform .2s}
+.fab-contact.ig{background:linear-gradient(45deg,#F58529,#DD2A7B,#8134AF)}
+.fab-contact:hover{transform:scale(1.08);color:#fff}
+.fab-contact::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid currentColor;opacity:.5;animation:ping 2.4s ease-out infinite}
+.fab-contact.wa::after{border-color:#25D366}
+@keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+
+/* Revelar ao rolar */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+
+@media (max-width:991.98px){
+  .orbit-wrap{max-width:400px;margin-top:2.5rem}
+  .fc-1{left:0}.fc-2{right:0}
+}
+@media (max-width:575.98px){
+  body{font-size:16.5px}
+  .float-card{font-size:12.5px;padding:.55rem .8rem .55rem .55rem}
+  .float-card .ic{width:34px;height:34px;font-size:16px}
+  .float-card b{font-size:13.5px}
+  .nav-cp .navbar-brand svg{height:40px}
+  .hero .btn{width:100%}
+  .quick{flex-direction:column;text-align:center}
+}
+
+/* ===== Versão com mais branco ===== */
+.bg-cream{background:#fff;border-top:1px solid var(--line)}
+.btn-white{background:#fff;color:var(--wine-3);border:0;box-shadow:0 12px 30px -14px rgba(0,0,0,.55)}
+.btn-white:hover,.btn-white:focus{background:#fff;color:var(--wine);transform:translateY(-2px)}
+.chip{background:#fff;border-color:#fff;color:var(--wine-3)}
+.hero-tags span{background:#fff;color:var(--wine-3);border-color:#fff;font-weight:500}
+.hero-tags i{color:var(--wine-2)}
+.float-card{background:#fff;border-color:#fff}
+.float-card b{color:var(--ink)}
+.float-card small{color:var(--ink-2)}
+.marquee{background:#fff;color:var(--wine-3)}
+.marquee-track span::after{background:var(--gold)}
+.steps{background:#fff;color:var(--ink)}
+.steps::before{display:none}
+.steps.on-dark .eyebrow{color:var(--wine-2)}
+.steps.on-dark h2,.steps h3{color:var(--ink)}
+.step{background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -36px rgba(74,10,16,.45)}
+.step:hover{background:#fff;border-color:var(--gold)}
+.step .n{color:var(--wine-2)}
+.step p{color:var(--ink-2)}
+.insta{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(74,10,16,.5)}
+.insta h2{color:var(--ink)}
+.insta .lead{color:var(--ink-2)}
+.insta .eyebrow{color:var(--wine-2)!important}
+.insta-grid div{background:var(--wine);border-color:transparent;color:#fff}
+.insta-grid div:nth-child(2n){background:var(--wine-3)}
+.insta-grid div:hover{background:var(--wine-2)}
+.form-card{background:#fff;color:var(--ink);border:1px solid var(--line);box-shadow:0 40px 80px -50px rgba(74,10,16,.45)}
+.form-card h3{color:var(--ink)}
+.form-card p{color:var(--ink-2)!important}
+.form-card label{color:var(--ink)}
+.form-card .form-control,.form-card .form-select{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+.form-card .form-control::placeholder{color:#B8A6A2}
+.form-card .form-control:focus,.form-card .form-select:focus{background:#fff;border-color:var(--wine);box-shadow:0 0 0 .2rem rgba(110,17,24,.12);color:var(--ink)}
+.form-card .form-select{--bs-form-select-bg-img:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236E1118' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")}
+.form-card #formNote{color:var(--ink-2)!important}
+.cat-card .ic,.value .ic,.opt i{background:var(--wine);color:#fff}
+.nav-cp .nav-cta{background:#fff;color:var(--wine-3);box-shadow:none}
+.nav-cp .nav-cta:hover{color:var(--wine)}
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+     LOGO EM SVG (recriado a partir do logo da Connect Play)
+     symbol #emblem  = só o símbolo (órbita + play), fundo transparente
+     symbol #logo-h  = símbolo + "Connect PLAY" na horizontal (pra fundo escuro)
+     symbol #logo-v  = versão empilhada (quadrada)
+     ========================================================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A8742B"/>
+      <stop offset=".38" stop-color="#E9C57B"/>
+      <stop offset=".52" stop-color="#F8E3AA"/>
+      <stop offset=".7" stop-color="#D4A253"/>
+      <stop offset="1" stop-color="#9C6A25"/>
+    </linearGradient>
+    <linearGradient id="g-gold-h" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8E3AA"/>
+      <stop offset=".55" stop-color="#D4A253"/>
+      <stop offset="1" stop-color="#A8742B"/>
+    </linearGradient>
+    <mask id="ring-gaps" maskUnits="userSpaceOnUse" x="0" y="0" width="200" height="200">
+      <rect width="200" height="200" fill="#fff"/>
+      <circle cx="100" cy="40" r="19" fill="#000"/>
+      <circle cx="160" cy="100" r="21" fill="#000"/>
+      <circle cx="100" cy="160" r="19" fill="#000"/>
+      <circle cx="40" cy="100" r="21" fill="#000"/>
+    </mask>
+    <!-- ícones (desenhados em volta de 0,0) -->
+    <g id="i-notebook">
+      <path fill-rule="evenodd" d="M-14-12h28a3 3 0 0 1 3 3v16h-34v-16a3 3 0 0 1 3-3zm2 4v12h24v-12z"/>
+      <path d="M-20 8h40l-3 5h-34z"/>
+    </g>
+    <g id="i-pc">
+      <path fill-rule="evenodd" d="M-7-11h22a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3h-22a3 3 0 0 1-3-3v-14a3 3 0 0 1 3-3zm0 3.5v13h22v-13z"/>
+      <path d="M2 9h4v4h4v3h-12v-3h4z"/>
+      <path fill-rule="evenodd" d="M-19-9h6a1.5 1.5 0 0 1 1.5 1.5v22a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5v-22a1.5 1.5 0 0 1 1.5-1.5zm1 3v2h4v-2zm0 4v1.5h4v-1.5z"/>
+    </g>
+    <g id="i-phone">
+      <path fill-rule="evenodd" d="M-6-18h12a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4v-28a4 4 0 0 1 4-4zm-1.5 5v24h15v-24z"/>
+      <rect x="-3" y="-16.2" width="6" height="1.6" rx=".8"/>
+    </g>
+    <g id="i-pad">
+      <path fill-rule="evenodd" d="M-12-10h24c5 0 7.5 3 8.5 7l3 11c1.2 4.6-1.5 8-5 8-2.4 0-4-1.4-5.4-3.4l-2.6-3.6h-15l-2.6 3.6c-1.4 2-3 3.4-5.4 3.4-3.5 0-6.2-3.4-5-8l3-11c1-4 3.5-7 8.5-7zm-2 5v3.5h-3.5v3h3.5v3.5h3v-3.5h3.5v-3h-3.5v-3.5zm16 .5a2 2 0 1 0 0 .01zm6 0a2 2 0 1 0 0 .01zm-3 4a2 2 0 1 0 0 .01zm6 0a2 2 0 1 0 0 .01z"/>
+    </g>
+    <!-- botão play -->
+    <g id="i-play">
+      <path d="M-18-27c0-7 7.5-11 13.5-7.5l35 21c5.8 3.5 5.8 11.5 0 15l-35 21c-6 3.5-13.5-.5-13.5-7.5z" fill="#fff"/>
+      <path d="M-5-11.5c0-2.6 2.8-4.2 5-2.8l17.6 11.4c2 1.3 2 4.3 0 5.6l-17.6 11.4c-2.2 1.4-5 0-5-2.8z" fill="#6E1118"/>
+    </g>
+  </defs>
+
+  <symbol id="emblem" viewBox="0 0 200 200">
+    <circle cx="100" cy="100" r="60" fill="none" stroke="#fff" stroke-width="7" mask="url(#ring-gaps)"/>
+    <use href="#i-play" transform="translate(97 100) scale(1.05)"/>
+    <use href="#i-notebook" transform="translate(100 40)" fill="url(#g-gold)"/>
+    <use href="#i-pc" transform="translate(160 100) scale(.95)" fill="url(#g-gold)"/>
+    <use href="#i-phone" transform="translate(100 160) scale(.95)" fill="url(#g-gold)"/>
+    <use href="#i-pad" transform="translate(40 100) scale(.92)" fill="url(#g-gold)"/>
+  </symbol>
+
+  <symbol id="wordmark" viewBox="0 0 330 70">
+    <text x="0" y="52" font-family="Outfit,Poppins,Arial,sans-serif" font-weight="700" font-size="54" letter-spacing="-1" fill="url(#g-gold-h)">Connect</text>
+    <g transform="translate(206 6) skewX(-4)">
+      <rect width="118" height="52" rx="4" fill="#fff"/>
+      <text x="59" y="43" text-anchor="middle" font-family="Outfit,Poppins,Arial,sans-serif" font-weight="900" font-size="44" letter-spacing="1" fill="#2A0508">PLAY</text>
+    </g>
+  </symbol>
+
+  <symbol id="logo-h" viewBox="0 0 520 120">
+    <use href="#emblem" x="0" y="0" width="120" height="120"/>
+    <use href="#wordmark" x="132" y="25" width="385" height="82"/>
+  </symbol>
+
+  <symbol id="logo-v" viewBox="0 0 360 330">
+    <use href="#emblem" x="80" y="0" width="200" height="200"/>
+    <use href="#wordmark" x="10" y="225" width="340" height="72"/>
+  </symbol>
+</svg>
+
+<!-- ===== Barra de cima ===== -->
+<div class="topbar py-2 d-none d-md-block">
+  <div class="container d-flex justify-content-between align-items-center gap-3">
+    <div class="d-flex gap-4 align-items-center">
+      <span data-cp-row="endereco"><i class="bi bi-geo-alt me-1" style="color:var(--gold-2)"></i><span data-cp="enderecoCurto"></span></span>
+      <span data-cp-row="horarios"><i class="bi bi-clock me-1" style="color:var(--gold-2)"></i><span data-cp="hojeTexto"></span></span>
+      <span data-cp-empty="horarios"><i class="bi bi-stars me-1" style="color:var(--gold-2)"></i>Celulares · Games · Informática</span>
+    </div>
+    <div class="d-flex gap-4">
+      <a data-cp-row="whatsapp" data-contato href="#contato"><i class="bi bi-whatsapp me-1"></i><span data-cp="whatsappTexto"></span></a>
+      <a class="ig-link" href="#"><i class="bi bi-instagram me-1"></i>@<span data-cp="instagram"></span></a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Menu ===== -->
+<nav class="navbar navbar-expand-lg nav-cp" id="topo" aria-label="Menu principal">
+  <div class="container py-1">
+    <a class="navbar-brand" href="#inicio" aria-label="Connect Play, página inicial">
+      <svg viewBox="0 0 520 120" role="img" aria-label="Connect Play"><use href="#logo-h"/></svg>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menuCel" aria-controls="menuCel" aria-label="Abrir menu"><i class="bi bi-list fs-4"></i></button>
+    <div class="collapse navbar-collapse justify-content-end">
+      <ul class="navbar-nav align-items-center gap-1">
+        <li class="nav-item"><a class="nav-link" href="#produtos">O que tem</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sobre">A loja</a></li>
+        <li class="nav-item"><a class="nav-link" href="#escolher">Me ajuda a escolher</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contato">Contato</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-gold nav-cta py-2" data-contato href="#contato"><i class="bi" data-contato-ic></i><span data-contato-label>Fale com a gente</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="offcanvas offcanvas-end cp-off" tabindex="-1" id="menuCel" aria-label="Menu">
+  <div class="offcanvas-header">
+    <svg viewBox="0 0 520 120" style="height:40px" aria-hidden="true"><use href="#logo-h"/></svg>
+    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Fechar"></button>
+  </div>
+  <div class="offcanvas-body d-flex flex-column">
+    <nav class="nav flex-column mb-4">
+      <a class="nav-link" href="#produtos" data-bs-dismiss="offcanvas">O que tem</a>
+      <a class="nav-link" href="#sobre" data-bs-dismiss="offcanvas">A loja</a>
+      <a class="nav-link" href="#escolher" data-bs-dismiss="offcanvas">Me ajuda a escolher</a>
+      <a class="nav-link" href="#contato" data-bs-dismiss="offcanvas">Contato</a>
+    </nav>
+    <a class="btn btn-gold mt-auto" data-contato href="#contato"><i class="bi" data-contato-ic></i><span data-contato-label>Fale com a gente</span></a>
+    <a class="btn btn-ghost-light mt-2 ig-link" href="#"><i class="bi bi-instagram"></i>@<span data-cp="instagram"></span></a>
+  </div>
+</div>
+
+<main>
+<!-- ===== Capa ===== -->
+<header class="hero" id="inicio">
+  <svg class="bg-play" viewBox="0 0 100 100" aria-hidden="true"><path d="M22 10c0-6 6.5-9.5 11.5-6.5l55 34c5 3 5 10 0 13l-55 34c-5 3-11.5-.5-11.5-6.5z" fill="none" stroke="#F3D58E" stroke-width="1.2"/></svg>
+  <div class="container position-relative">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <span class="chip mb-4 reveal"><span class="dot"><i class="bi bi-play-fill"></i></span>Celulares, games e informática</span>
+        <h1 class="mb-4 reveal d1">Tecnologia que <span class="gold-text">conecta</span> você ao que importa.</h1>
+        <p class="lead mb-4 reveal d2">Na Connect Play você encontra celular, notebook, computador e games, com gente que entende do assunto pra te ajudar a escolher o que combina com você.</p>
+        <div class="d-flex flex-wrap gap-3 reveal d3">
+          <a class="btn btn-gold btn-lg" data-contato href="#contato"><i class="bi" data-contato-ic></i><span data-contato-label>Fale com a gente</span></a>
+          <a class="btn btn-white btn-lg" href="#escolher"><i class="bi bi-magic"></i>Me ajuda a escolher</a>
+        </div>
+        <div class="hero-tags reveal d3">
+          <span><i class="bi bi-phone"></i>Celulares</span>
+          <span><i class="bi bi-laptop"></i>Notebooks</span>
+          <span><i class="bi bi-pc-display"></i>Computadores</span>
+          <span><i class="bi bi-controller"></i>Games</span>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="orbit-wrap reveal d2">
+          <!-- Emblema animado: a órbita gira devagar, os ícones ficam em pé -->
+          <svg viewBox="0 0 400 400" role="img" aria-label="Símbolo da Connect Play: notebook, computador, celular e controle em volta de um botão play">
+            <defs>
+              <mask id="ring-gaps-big" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="400">
+                <rect width="400" height="400" fill="#fff"/>
+                <circle cx="200" cy="72" r="38" fill="#000"/>
+                <circle cx="328" cy="200" r="42" fill="#000"/>
+                <circle cx="200" cy="328" r="38" fill="#000"/>
+                <circle cx="72" cy="200" r="42" fill="#000"/>
+              </mask>
+            </defs>
+            <g class="ring-dash"><circle cx="200" cy="200" r="178" fill="none" stroke="#F3D58E" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="2 10"/></g>
+            <circle cx="200" cy="200" r="158" fill="none" stroke="#F3D58E" stroke-opacity=".1" stroke-width="1"/>
+            <!-- rastro de bolinhas (como no logo) -->
+            <g fill="#F3D58E">
+              <circle cx="28" cy="214" r="3" opacity=".25"/><circle cx="16" cy="200" r="2" opacity=".18"/><circle cx="22" cy="186" r="2.5" opacity=".22"/>
+              <circle cx="8" cy="212" r="1.6" opacity=".14"/><circle cx="36" cy="228" r="2" opacity=".2"/><circle cx="4" cy="192" r="1.3" opacity=".1"/>
+            </g>
+            <g class="orbit">
+              <circle cx="200" cy="200" r="128" fill="none" stroke="#fff" stroke-width="12" mask="url(#ring-gaps-big)"/>
+              <g class="ico"><use href="#i-notebook" transform="translate(200 72) scale(2)" fill="url(#g-gold)"/></g>
+              <g class="ico"><use href="#i-pc" transform="translate(328 200) scale(1.95)" fill="url(#g-gold)"/></g>
+              <g class="ico"><use href="#i-phone" transform="translate(200 328) scale(1.95)" fill="url(#g-gold)"/></g>
+              <g class="ico"><use href="#i-pad" transform="translate(72 200) scale(1.9)" fill="url(#g-gold)"/></g>
+            </g>
+            <g class="play-core"><use href="#i-play" transform="translate(194 200) scale(2.15)"/></g>
+          </svg>
+          <div class="float-card fc-1"><span class="ic"><i class="bi bi-chat-heart"></i></span><span><b>Atendimento de perto</b><small>tira-dúvidas sem enrolação</small></span></div>
+          <div class="float-card fc-2"><span class="ic"><i class="bi bi-lightning-charge"></i></span><span><b>Tudo conectado</b><small>celular, PC e games</small></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Celulares</span><span>Notebooks</span><span>Computadores</span><span>Games</span><span>Tecnologia</span><span>Connect Play</span>
+    <span>Celulares</span><span>Notebooks</span><span>Computadores</span><span>Games</span><span>Tecnologia</span><span>Connect Play</span>
+  </div>
+</div>
+
+<!-- ===== O que tem ===== -->
+<section id="produtos">
+  <div class="container">
+    <div class="row align-items-end g-4 mb-5">
+      <div class="col-lg-7 reveal">
+        <span class="eyebrow">O que você encontra</span>
+        <h2 class="mb-0">Quatro mundos, <span class="gold-text">uma loja só.</span></h2>
+      </div>
+      <div class="col-lg-5 reveal d1">
+        <p class="lead mb-0">Os mesmos quatro que estão no nosso logo. Toque no que você procura e já chama a gente com a pergunta pronta.</p>
+      </div>
+    </div>
+    <div class="row g-4" id="catGrid"><!-- preenchido pelo script (CATEGORIAS) --></div>
+  </div>
+</section>
+
+<!-- ===== Sobre ===== -->
+<section id="sobre" class="bg-cream">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6 reveal">
+        <div class="about-visual">
+          <div class="phone"><div class="screen">
+            <svg viewBox="0 0 360 330" aria-hidden="true"><use href="#logo-v"/></svg>
+            <div class="bar"><i></i></div>
+          </div></div>
+          <div class="about-badge about-badge-2"><span class="ic"><i class="bi bi-shop"></i></span><span><b>Loja física</b>venha conhecer</span></div>
+          <div class="about-badge"><span class="ic"><i class="bi bi-instagram"></i></span><span><b>@<span data-cp="instagram"></span></b>novidades todo dia</span></div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="reveal">
+          <span class="eyebrow">A Connect Play</span>
+          <h2 class="mb-3">Tecnologia boa é a que <span class="gold-text">funciona pra você.</span></h2>
+          <p class="lead mb-4">Não adianta o aparelho mais caro se ele não serve pro seu dia a dia. Aqui a conversa começa pelo que você precisa, e não pela vitrine.</p>
+        </div>
+        <div class="reveal d1">
+          <div class="value"><span class="ic"><i class="bi bi-people"></i></span><div><h3>Atendimento de perto</h3><p>Você fala com quem está na loja, tira as dúvidas e sai sabendo o que levou.</p></div></div>
+          <div class="value"><span class="ic"><i class="bi bi-ui-checks"></i></span><div><h3>Ajuda na escolha</h3><p>Comparamos com você câmera, bateria, memória e desempenho, sem tecniquês.</p></div></div>
+          <div class="value"><span class="ic"><i class="bi bi-chat-dots"></i></span><div><h3>Tira-dúvidas antes de sair de casa</h3><p>Pergunte disponibilidade e valores pelo <span data-canal-nome>WhatsApp</span> e venha já sabendo.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Como funciona ===== -->
+<section class="steps on-dark">
+  <div class="container position-relative">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Simples assim</span>
+      <h2>Do primeiro “oi” até o <span class="gold-text">aparelho na mão.</span></h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4 reveal"><div class="step"><div class="n">01</div><i class="ic bi bi-chat-square-text" style="color:var(--wine)"></i><h3>Chama a gente</h3><p>Conta o que procura pelo <span data-canal-nome>WhatsApp</span> ou passa na loja.</p></div></div>
+      <div class="col-md-4 reveal d1"><div class="step"><div class="n">02</div><i class="ic bi bi-sliders" style="color:var(--wine)"></i><h3>A gente indica</h3><p>Mostramos as opções que fazem sentido pro seu uso e pro seu bolso.</p></div></div>
+      <div class="col-md-4 reveal d2"><div class="step"><div class="n">03</div><i class="ic bi bi-bag-check" style="color:var(--wine)"></i><h3>Você leva</h3><p>Fechou? É só combinar com a loja e sair conectado.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Me ajuda a escolher ===== -->
+<section id="escolher">
+  <div class="container">
+    <div class="helper reveal">
+      <div class="row g-0">
+        <div class="col-lg-5">
+          <div class="helper-side on-dark">
+            <span class="eyebrow">Me ajuda a escolher</span>
+            <h2 class="mb-3">Não sabe qual levar? Responde 3 perguntas.</h2>
+            <p class="mb-0">No fim a gente monta a mensagem e você manda direto pra Connect Play. Sem compromisso.</p>
+            <div class="progress-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="helper-main" id="helper" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Instagram ===== -->
+<section class="pt-0">
+  <div class="container">
+    <div class="insta reveal">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="eyebrow" style="color:var(--gold-2)">No Instagram</span>
+          <h2 class="mb-3">Novidades, ofertas e lançamentos no <span class="gold-text">@<span data-cp="instagram"></span></span></h2>
+          <p class="lead mb-4">Segue a gente pra ver o que chegou na loja antes de todo mundo.</p>
+          <a class="btn btn-wine btn-lg ig-link" href="#"><i class="bi bi-instagram"></i>Seguir no Instagram</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="insta-grid" aria-hidden="true">
+            <div><i class="bi bi-phone"></i></div>
+            <div class="logo-tile"><svg viewBox="0 0 200 200"><use href="#emblem"/></svg></div>
+            <div><i class="bi bi-controller"></i></div>
+            <div><i class="bi bi-headphones"></i></div>
+            <div><i class="bi bi-laptop"></i></div>
+            <div><i class="bi bi-smartwatch"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Contato ===== -->
+<section id="contato" class="bg-cream">
+  <div class="container">
+    <div class="text-center mb-5 reveal">
+      <span class="eyebrow">Contato</span>
+      <h2>Bora <span class="gold-text">conectar?</span></h2>
+      <p class="lead mx-auto" style="max-width:560px">Manda sua dúvida, pergunta um modelo ou só vem dar um oi.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-5 reveal">
+        <div class="info-card">
+          <div class="info-row" data-cp-row="endereco"><span class="ic"><i class="bi bi-geo-alt"></i></span><div><small>Endereço</small><a data-cp-href="mapa" target="_blank" rel="noopener"><span data-cp="endereco"></span></a></div></div>
+          <div class="info-row" data-cp-row="whatsapp"><span class="ic"><i class="bi bi-whatsapp"></i></span><div><small>WhatsApp</small><a data-contato href="#"><span data-cp="whatsappTexto"></span></a></div></div>
+          <div class="info-row" data-cp-row="telefone"><span class="ic"><i class="bi bi-telephone"></i></span><div><small>Telefone</small><a data-cp-href="tel"><span data-cp="telefone"></span></a></div></div>
+          <div class="info-row" data-cp-row="email"><span class="ic"><i class="bi bi-envelope"></i></span><div><small>E-mail</small><a data-cp-href="mailto"><span data-cp="email"></span></a></div></div>
+          <div class="info-row"><span class="ic"><i class="bi bi-instagram"></i></span><div><small>Instagram</small><a class="ig-link" href="#" target="_blank" rel="noopener">@<span data-cp="instagram"></span></a></div></div>
+          <div class="info-row" data-cp-row="facebook"><span class="ic"><i class="bi bi-facebook"></i></span><div><small>Facebook</small><a data-cp-href="facebook" target="_blank" rel="noopener">Connect Play</a></div></div>
+          <div class="info-row"><span class="ic"><i class="bi bi-clock"></i></span><div class="flex-fill"><small>Horário <span id="openBadge"></span></small>
+            <table class="hours" id="hoursTable"></table>
+            <b id="hoursEmpty">Consulte pelo <span data-canal-nome>WhatsApp</span></b>
+          </div></div>
+          <div class="quick mt-auto">
+            <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#emblem"/></svg>
+            <div><b>Resposta rápida</b><span>Chama a gente e tira sua dúvida agora.</span>
+            <a class="btn btn-gold btn-sm mt-2" data-contato href="#contato"><i class="bi" data-contato-ic></i><span data-contato-label>Fale com a gente</span></a></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-7 reveal d1">
+        <form class="form-card" id="contactForm" novalidate>
+          <h3 class="mb-1">Manda sua mensagem</h3>
+          <p class="mb-4" style="color:rgba(255,255,255,.65)">A gente monta o texto e abre o <span data-canal-nome>WhatsApp</span> com tudo pronto.</p>
+          <div class="row g-3">
+            <div class="col-sm-6"><label for="fNome" class="form-label">Seu nome</label><input id="fNome" class="form-control" placeholder="Como podemos te chamar?" required autocomplete="name"></div>
+            <div class="col-sm-6"><label for="fAssunto" class="form-label">Assunto</label>
+              <select id="fAssunto" class="form-select">
+                <option>Quero um celular</option><option>Quero um notebook</option><option>Quero um computador</option><option>Games e controles</option><option>Acessórios</option><option>Outro assunto</option>
+              </select></div>
+            <div class="col-12"><label for="fMsg" class="form-label">Mensagem</label><textarea id="fMsg" class="form-control" rows="4" placeholder="Ex.: Tem o modelo X? Qual o valor?"></textarea></div>
+            <div class="col-12"><button class="btn btn-gold w-100 btn-lg" type="submit"><i class="bi" data-contato-ic></i><span id="formBtnLabel">Enviar pelo WhatsApp</span></button></div>
+            <div class="col-12"><small id="formNote" style="color:rgba(255,255,255,.55)"></small></div>
+          </div>
+        </form>
+      </div>
+      <div class="col-12 reveal" data-cp-row="mapaEmbed"><div class="map-box"><iframe data-cp-src="mapaEmbed" title="Mapa da Connect Play" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-5">
+        <a class="brand d-inline-block mb-3" href="#inicio" aria-label="Connect Play"><svg viewBox="0 0 520 120" aria-hidden="true"><use href="#logo-h"/></svg></a>
+        <p style="max-width:380px">Celulares, notebooks, computadores e games, com atendimento de perto.</p>
+        <div class="social mt-3">
+          <a class="ig-link" href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a data-cp-row="whatsapp" data-contato href="#" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+          <a data-cp-row="facebook" data-cp-href="facebook" href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h4>Navegue</h4>
+        <ul class="list-unstyled d-grid gap-2">
+          <li><a href="#produtos">O que tem</a></li><li><a href="#sobre">A loja</a></li><li><a href="#escolher">Me ajuda a escolher</a></li><li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-4">
+        <h4>Fale com a gente</h4>
+        <ul class="list-unstyled d-grid gap-2">
+          <li data-cp-row="whatsapp"><a data-contato href="#"><i class="bi bi-whatsapp me-2"></i><span data-cp="whatsappTexto"></span></a></li>
+          <li><a class="ig-link" href="#"><i class="bi bi-instagram me-2"></i>@<span data-cp="instagram"></span></a></li>
+          <li data-cp-row="endereco"><i class="bi bi-geo-alt me-2"></i><span data-cp="endereco"></span></li>
+        </ul>
+      </div>
+    </div>
+    <hr style="border-color:rgba(243,213,142,.15)" class="my-4">
+    <div class="d-flex flex-wrap justify-content-between gap-2" style="font-size:14px">
+      <span>© <span id="ano"></span> Connect Play. Todos os direitos reservados.</span>
+      <a href="#inicio">Voltar ao topo <i class="bi bi-arrow-up"></i></a>
+    </div>
+  </div>
+</footer>
+
+<a class="fab-contact" id="fab" data-contato href="#contato" aria-label="Fale com a Connect Play"><i class="bi" data-contato-ic></i></a>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script>
+/* =========================================================
+   DADOS DA LOJA  —  edite aqui
+   Campo vazio ("") = a linha some do site.
+   ========================================================= */
+const CONNECT = {
+  whatsapp: "",            // só números com DDI+DDD, ex.: "5554999999999". Vazio = botões abrem o Direct do Instagram
+  whatsappTexto: "",       // como aparece escrito, ex.: "(54) 99999-9999"
+  mensagem: "Olá, Connect Play! Vim pelo site e queria uma informação.",
+  instagram: "connectplay13",
+  facebook: "",            // link completo da página, ex.: "https://facebook.com/..."
+  telefone: "",            // ex.: "(54) 3232-0000"
+  email: "",
+  endereco: "",            // ex.: "Rua Tal, 123, Centro, Vacaria-RS"
+  enderecoCurto: "",       // versão curta pra barra de cima (se vazio usa o endereco)
+  mapa: "",                // link do Google Maps (botão "como chegar")
+  mapaEmbed: "",           // src do iframe do Google Maps (Compartilhar > Incorporar mapa). Vazio = sem mapa
+  /* Horários: dias 0=domingo ... 6=sábado. Vazio = mostra "Consulte pelo WhatsApp".
+     Exemplo:
+     horarios: [
+       { dias:[1,2,3,4,5], abre:"09:00", fecha:"18:30" },
+       { dias:[6],         abre:"09:00", fecha:"13:00" }
+     ] */
+  horarios: []
+};
+
+/* Cards de "O que você encontra" (confirme com a loja e ajuste os textos) */
+const CATEGORIAS = [
+  { icone:"bi-phone",       nome:"Celulares",     texto:"Smartphones pra todo uso e bolso, e o que eles precisam: capinha, película, carregador e fone." },
+  { icone:"bi-laptop",      nome:"Notebooks",     texto:"Pra estudar, trabalhar ou levar pra qualquer lugar. A gente te ajuda a achar a configuração certa." },
+  { icone:"bi-pc-display",  nome:"Computadores",  texto:"Desktop pro escritório, pra casa ou pra jogar, com monitor, teclado, mouse e periféricos." },
+  { icone:"bi-controller",  nome:"Games",         texto:"Controles, acessórios e tudo pra deixar a jogatina mais divertida." }
+];
+
+/* ========================================================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const temWhats = !!CONNECT.whatsapp;
+const igUrl = "https://instagram.com/" + CONNECT.instagram;
+const DIAS = ["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"];
+
+function linkContato(msg){
+  const m = msg || CONNECT.mensagem;
+  if (temWhats) return "https://wa.me/" + CONNECT.whatsapp + "?text=" + encodeURIComponent(m);
+  return "https://ig.me/m/" + CONNECT.instagram;
+}
+function abrirContato(msg){
+  if (!temWhats && navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
+  const a = document.createElement("a"); a.href = linkContato(msg); a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* textos e linhas */
+CONNECT.enderecoCurto = CONNECT.enderecoCurto || CONNECT.endereco;
+$$("[data-cp]").forEach(el => { el.textContent = CONNECT[el.dataset.cp] || ""; });
+$$("[data-cp-row]").forEach(el => {
+  const v = CONNECT[el.dataset.cpRow];
+  if (!v || (Array.isArray(v) && !v.length)) el.remove();
+});
+$$("[data-cp-empty]").forEach(el => {
+  const v = CONNECT[el.dataset.cpEmpty];
+  if (v && (!Array.isArray(v) || v.length)) el.remove();
+});
+$$("[data-cp-href]").forEach(el => {
+  const k = el.dataset.cpHref;
+  if (k === "tel") el.href = "tel:" + CONNECT.telefone.replace(/\D/g,"");
+  else if (k === "mailto") el.href = "mailto:" + CONNECT.email;
+  else if (CONNECT[k]) el.href = CONNECT[k];
+  else el.removeAttribute("href");
+});
+$$("[data-cp-src]").forEach(el => { if (CONNECT[el.dataset.cpSrc]) el.src = CONNECT[el.dataset.cpSrc]; });
+$$(".ig-link").forEach(a => { a.href = igUrl; a.target = "_blank"; a.rel = "noopener"; });
+
+/* botões de contato: WhatsApp se tiver número, senão Direct do Instagram */
+$$("[data-contato]").forEach(a => { a.href = linkContato(); a.target = "_blank"; a.rel = "noopener"; });
+$$("[data-contato-ic]").forEach(i => i.classList.add(temWhats ? "bi-whatsapp" : "bi-instagram"));
+$$("[data-contato-label]").forEach(s => s.textContent = temWhats ? "Chamar no WhatsApp" : "Chamar no Direct");
+$$("[data-canal-nome]").forEach(s => s.textContent = temWhats ? "WhatsApp" : "Direct do Instagram");
+$("#fab").classList.add(temWhats ? "wa" : "ig");
+$("#formBtnLabel").textContent = temWhats ? "Enviar pelo WhatsApp" : "Copiar e abrir o Direct";
+$("#formNote").textContent = temWhats ? "" : "Copiamos a mensagem pra você: é só colar no Direct do Instagram.";
+$("#ano").textContent = new Date().getFullYear();
+
+/* horários + aberto agora */
+(function(){
+  const tb = $("#hoursTable");
+  if (!CONNECT.horarios.length){ tb.remove(); return; }
+  $("#hoursEmpty").remove();
+  const agora = new Date(), hoje = agora.getDay(), min = agora.getHours()*60 + agora.getMinutes();
+  const toMin = t => { const [h,m] = t.split(":").map(Number); return h*60+m; };
+  const porDia = d => CONNECT.horarios.filter(h => h.dias.includes(d));
+  const ordem = [1,2,3,4,5,6,0];
+  tb.innerHTML = ordem.map(d => {
+    const hs = porDia(d);
+    const txt = hs.length ? hs.map(h => h.abre + " às " + h.fecha).join(" · ") : "Fechado";
+    return `<tr class="${d===hoje?"today":""}"><td>${DIAS[d]}</td><td>${txt}</td></tr>`;
+  }).join("");
+  const aberto = porDia(hoje).some(h => min >= toMin(h.abre) && min < toMin(h.fecha));
+  $("#openBadge").innerHTML = `<span class="open-badge ${aberto?"on":"off"}">${aberto?"Aberto agora":"Fechado agora"}</span>`;
+  const hojeEl = $("[data-cp='hojeTexto']");
+  if (hojeEl){ const hs = porDia(hoje); hojeEl.textContent = "Hoje: " + (hs.length ? hs.map(h => h.abre+"–"+h.fecha).join(", ") : "fechado"); }
+})();
+
+/* cards de categorias */
+$("#catGrid").innerHTML = CATEGORIAS.map((c,i) => `
+  <div class="col-sm-6 col-lg-3 reveal d${i%4}">
+    <article class="cat-card">
+      <span class="num">0${i+1}</span>
+      <span class="ic"><i class="bi ${c.icone}"></i></span>
+      <h3>${c.nome}</h3>
+      <p>${c.texto}</p>
+      <a class="go" href="#" data-cat="${c.nome}">Quero saber mais <i class="bi bi-arrow-right"></i></a>
+    </article>
+  </div>`).join("");
+$$("[data-cat]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  abrirContato(`Olá, Connect Play! Vim pelo site e queria saber o que vocês têm de ${a.dataset.cat.toLowerCase()}.`);
+}));
+
+/* ===== Assistente "Me ajuda a escolher" ===== */
+const PERGUNTAS = [
+  { chave:"produto", titulo:"O que você está procurando?", opcoes:[
+    ["bi-phone","Celular"],["bi-laptop","Notebook"],["bi-pc-display","Computador"],["bi-controller","Algo pra games"] ]},
+  { chave:"uso", titulo:"Pra que você mais vai usar?", opcoes:[
+    ["bi-camera","Fotos e vídeos"],["bi-joystick","Jogar"],["bi-briefcase","Trabalho e estudo"],["bi-chat-heart","Redes sociais e dia a dia"] ]},
+  { chave:"valor", titulo:"Quanto pensa em investir?", opcoes:[
+    ["bi-piggy-bank","Até R$ 1.000"],["bi-wallet2","De R$ 1.000 a R$ 2.000"],["bi-gem","De R$ 2.000 a R$ 4.000"],["bi-stars","Acima de R$ 4.000"],["bi-question-circle","Ainda não sei"] ]}
+];
+const DICAS = {
+  "Fotos e vídeos":["Olhe a câmera principal e a estabilização, não só os megapixels.","Armazenamento conta: foto e vídeo enchem a memória rápido."],
+  "Jogar":["Processador e memória RAM fazem mais diferença que o tamanho da tela.","Pergunte sobre aquecimento e bateria em jogo pesado."],
+  "Trabalho e estudo":["Bateria que aguenta o dia e boa memória pra várias abas e apps.","Tela confortável pra ler e escrever por horas."],
+  "Redes sociais e dia a dia":["Bateria e tela boa já resolvem quase tudo.","Não precisa do topo de linha: dá pra economizar sem perder qualidade."]
+};
+const resp = {};
+let passo = 0;
+function render(){
+  const box = $("#helper");
+  $$(".progress-dots i").forEach((d,i) => d.classList.toggle("on", i < passo || passo >= PERGUNTAS.length));
+  if (passo < PERGUNTAS.length){
+    const q = PERGUNTAS[passo];
+    box.innerHTML = `<div class="small fw-semibold mb-2" style="color:var(--gold-3)">Pergunta ${passo+1} de ${PERGUNTAS.length}</div>
+      <div class="q-title">${q.titulo}</div>
+      <div class="opts">${q.opcoes.map(([ic,t]) => `<button type="button" class="opt ${resp[q.chave]===t?"sel":""}" data-v="${t}"><i class="bi ${ic}"></i>${t}</button>`).join("")}</div>
+      ${passo>0?'<button type="button" class="link-back mt-3" id="voltar"><i class="bi bi-arrow-left"></i> Voltar</button>':""}`;
+    $$(".opt", box).forEach(b => b.addEventListener("click", () => {
+      resp[q.chave] = b.dataset.v; b.classList.add("sel");
+      setTimeout(() => { passo++; render(); }, 180);
+    }));
+    const v = $("#voltar", box); if (v) v.addEventListener("click", () => { passo--; render(); });
+  } else {
+    const msg = `Olá, Connect Play! Vim pelo site e queria uma indicação:\n• Procuro: ${resp.produto}\n• Uso principal: ${resp.uso}\n• Quero investir: ${resp.valor}\nO que vocês me recomendam?`;
+    box.innerHTML = `<div class="small fw-semibold mb-2" style="color:var(--gold-3)">Pronto!</div>
+      <div class="q-title mb-3">Sua mensagem está pronta</div>
+      <div class="result">
+        <span class="tag"><i class="bi bi-bag"></i>${resp.produto}</span><span class="tag"><i class="bi bi-bullseye"></i>${resp.uso}</span><span class="tag"><i class="bi bi-cash-coin"></i>${resp.valor}</span>
+        <ul class="tips">${(DICAS[resp.uso]||[]).map(d => `<li><i class="bi bi-lightbulb"></i>${d}</li>`).join("")}</ul>
+      </div>
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <button type="button" class="btn btn-wine" id="enviarIndic"><i class="bi ${temWhats?"bi-whatsapp":"bi-instagram"}"></i>${temWhats?"Enviar pelo WhatsApp":"Copiar e abrir o Direct"}</button>
+        <button type="button" class="btn btn-outline-wine" id="refazer"><i class="bi bi-arrow-counterclockwise"></i>Refazer</button>
+      </div>`;
+    $("#enviarIndic").addEventListener("click", () => abrirContato(msg));
+    $("#refazer").addEventListener("click", () => { passo = 0; for (const k in resp) delete resp[k]; render(); });
+  }
+}
+render();
+
+/* formulário de contato -> WhatsApp/Direct */
+$("#contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const nome = $("#fNome").value.trim();
+  if (!nome){ $("#fNome").focus(); $("#fNome").classList.add("is-invalid"); return; }
+  $("#fNome").classList.remove("is-invalid");
+  const msg = `Olá, Connect Play! Meu nome é ${nome}.\nAssunto: ${$("#fAssunto").value}\n${$("#fMsg").value.trim()}`.trim();
+  abrirContato(msg);
+});
+
+/* menu escurece ao rolar + link ativo */
+const nav = $("#topo");
+const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 30);
+window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+const secs = ["produtos","sobre","escolher","contato"].map(id => document.getElementById(id));
+const navLinks = $$(".nav-cp .nav-link");
+const io2 = new IntersectionObserver(ents => ents.forEach(en => {
+  if (en.isIntersecting) navLinks.forEach(l => l.classList.toggle("active", l.getAttribute("href") === "#"+en.target.id));
+}), {rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s => s && io2.observe(s));
+
+/* revelar ao rolar */
+const io = new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {threshold:.12});
+$$(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
